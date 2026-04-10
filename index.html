@@ -378,7 +378,7 @@ nav {
 .domains {
   position: relative;
   z-index: 1;
-  padding: 6rem 2rem 7rem;
+  padding: 5rem 2rem 5.5rem;
   border-top: 0.5px solid var(--void-border);
   border-bottom: 0.5px solid var(--void-border);
   background: rgba(255, 255, 255, 0.018);
@@ -386,18 +386,25 @@ nav {
 .domains-inner { max-width: 1040px; margin: 0 auto; }
 
 .domain-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 1px;
   background: var(--void-border);
-  margin-top: 4rem;
+  margin-top: 3.5rem;
+  border-radius: 2px;
+  overflow: hidden;
 }
 
 .domain-card {
-  padding: 2.25rem 2rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1.15rem 1.6rem;
   background: var(--void-lift);
   transition: background 0.3s;
   cursor: default;
+  flex: 1 1 calc(33.333% - 1px);
+  min-width: 180px;
 }
 .domain-card:hover {
   background: var(--void-surface);
@@ -408,26 +415,27 @@ nav {
 }
 
 .domain-icon {
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
-  display: block;
+  font-size: 0.85rem;
   color: var(--gold-dim);
   transition: color 0.3s, text-shadow 0.3s;
   line-height: 1;
+  flex-shrink: 0;
 }
 .domain-name {
   font-family: 'Playfair Display', serif;
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--parchment);
-  margin-bottom: 0.5rem;
 }
 .domain-tagline {
   font-family: 'EB Garamond', serif;
   font-style: italic;
-  font-size: 1rem;
+  font-size: 0.92rem;
   color: var(--parchment-dim);
-  line-height: 1.55;
+  line-height: 1.4;
+  margin-left: auto;
+  padding-left: 1rem;
+  text-align: right;
 }
 
 /* ── Difference ── */
@@ -585,14 +593,15 @@ footer p {
 @media (max-width: 800px) {
   nav { padding: 1rem 1.5rem; }
   .loop { grid-template-columns: 1fr 1fr; }
-  .domain-grid { grid-template-columns: 1fr 1fr; }
+  .domain-card { flex: 1 1 calc(50% - 1px); }
+  .domain-tagline { display: none; }
   .privacy-inner { grid-template-columns: 1fr; gap: 3rem; }
   footer { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 500px) {
   .form-row { flex-direction: column; }
   .loop { grid-template-columns: 1fr; }
-  .domain-grid { grid-template-columns: 1fr; }
+  .domain-card { flex: 1 1 100%; }
 }
 </style>
 </head>
@@ -625,10 +634,10 @@ footer p {
 
 <!-- ── HERO ── -->
 <section class="hero">
-  <p class="hero-tag">Personal Intelligence · iOS · Coming Soon</p>
+  <p class="hero-tag">Personal Intelligence · Coming Soon</p>
   <h1>Close the gap between<br>who you intend to be<br><em>and how you actually live</em></h1>
   <div class="gold-rule"></div>
-  <p class="hero-sub">PersonalGenie observes your real behaviour across the domains of your life that matter most to you — and steps in at exactly the moment it can still change what you do today.</p>
+  <p class="hero-sub">PersonalGenie observes your real behaviour across the domains of your life that matter most to you — and steps in at exactly the moment you can still change what you do today.</p>
 
   <div class="form-wrap" id="waitlist">
     <div class="form-row" id="form-hero">
@@ -665,7 +674,7 @@ footer p {
     </div>
     <div class="loop-step">
       <div class="step-num">2</div>
-      <div class="step-title">It watches how you actually live</div>
+      <div class="step-title">It observes how you actually live</div>
       <p class="step-body">Across every domain. Most of it passive, and the rest is as easy as snapping a receipt or an outfit. Never a form, never a diary, never a tracker.</p>
     </div>
     <div class="loop-step">
@@ -675,7 +684,7 @@ footer p {
     </div>
     <div class="loop-step">
       <div class="step-num">4</div>
-      <div class="step-title">It intervenes at the right moment</div>
+      <div class="step-title">It intervenes at the right moment - before it's too late</div>
       <p class="step-body">When you can still change what happens today — not after the fact, not in a dashboard you'll never open.</p>
     </div>
   </div>
@@ -761,7 +770,7 @@ footer p {
 <!-- ── BOTTOM CTA ── -->
 <section class="bottom-cta">
   <h2 class="reveal">Be first to close<br><em>the gap.</em></h2>
-  <p class="bottom-sub reveal">Early access for iOS. Opening soon.</p>
+  <p class="bottom-sub reveal">Early access · iOS · No spam</p>
 
   <div class="form-wrap reveal" style="margin: 0 auto;">
     <div class="form-row" id="form-bottom">
@@ -777,7 +786,7 @@ footer p {
 <!-- Footer -->
 <footer>
   <a href="#" class="wordmark">Personal<span>Genie</span></a>
-  <p>© 2026 PersonalGenie AI, Inc. · Incorporated in Delaware</p>
+  <p>© 2026 PersonalGenie AI, Inc.</p>
 </footer>
 
 <script type="module">
