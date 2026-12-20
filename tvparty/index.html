@@ -42,7 +42,7 @@
 <script>
 (()=>{"use strict";
 const API=location.hostname==="personalgenie.ai"||location.hostname==="www.personalgenie.ai"?"https://family-holiday-watchlist-1lswr8i.abhi333009.chatgpt.site":location.origin;
-const SHARE="https://personalgenie.ai/tvparty/";
+const SHARE=location.hostname.endsWith(".chatgpt.site")?location.origin+"/watch":"https://personalgenie.ai/tvparty/";
 const SERVICES=["Netflix","Prime Video","Disney+","Hulu","Max","Apple TV+","Peacock","Paramount+","YouTube","Other","Not sure yet"];
 const INDIAN=["Hindi","Punjabi","Telugu","Tamil","Malayalam","Kannada","Bengali","Marathi","Gujarati","Urdu","Other Indian language"];
 const $=id=>document.getElementById(id);
@@ -69,7 +69,7 @@ function render(){
  if(!visible.length){$("list").innerHTML='<div class="empty"><span class="empty-icon">⌕</span><h3>No matching picks</h3><p>Try changing your filters or add something new.</p><button class="button light" id="resetFilters">Clear filters</button></div>';return}
  const mode=$("group").value;
  if(!mode){$("list").innerHTML='<div class="grid">'+visible.map(card).join("")+'</div>';return}
- const groups={};for(const i of visible){const key=mode==="genre"?(i.movie.genres[0]||"Uncategorized"):mode==="service"?i.service:mode==="type"?(i.movie.type==="series"?"TV shows":"Movies"):(i.language||"Language not specified");(groups[key]??=[]).push(i)}
+ const groups=Object.create(null);for(const i of visible){const key=mode==="genre"?(i.movie.genres[0]||"Uncategorized"):mode==="service"?i.service:mode==="type"?(i.movie.type==="series"?"TV shows":"Movies"):(i.language||"Language not specified");(groups[key]??=[]).push(i)}
  $("list").innerHTML=Object.keys(groups).sort().map(k=>'<section class="group"><div class="group-title"><h3>'+esc(k)+'</h3><span>'+groups[k].length+'</span></div><div class="grid">'+groups[k].map(card).join("")+'</div></section>').join("");
 }
 async function load(silent=false){try{const a=await request("/api/suggestions");items=a.items;loaded=true;render()}catch(e){if(!silent){$("summary").textContent="Unable to load picks";$("list").innerHTML='<div class="empty"><h3>Could not load the list</h3><p>'+esc(e.message)+'</p><button class="button light" id="retry">Try again</button></div>'}}}
